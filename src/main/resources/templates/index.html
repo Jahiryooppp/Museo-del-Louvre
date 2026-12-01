@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: pagina('Inicio', ~{::main})}">
+<body>
+<main id="contenido" tabindex="-1">
+  <section class="hero">
+    <div class="container seccion">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <p class="ceja">París, Francia</p>
+          <h1>Bienvenidos al Museo del Louvre</h1>
+          <p>Conoce la historia del palacio y explora obras del Renacimiento, Grecia y el Antiguo Egipto.</p>
+          <div class="acciones">
+            <a class="btn btn-vino" th:href="@{/exposiciones}">Ver exposiciones</a>
+            <a class="btn btn-outline-secondary" th:href="@{/museo#visita}">Planificar la visita</a>
+          </div>
+        </div>
+        <figure class="col-md-6 mb-0">
+          <img class="hero-imagen" th:src="@{/images/louvre.webp}" width="1280" height="960"
+               alt="Pirámide de cristal frente al palacio del Louvre, en el patio Napoleón">
+          <figcaption>Patio Napoleón. <a th:href="@{/museo#creditos}">Crédito de la foto</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="container seccion">
+    <h2>De palacio a museo</h2>
+    <p>Antes de convertirse en museo, el Louvre fue una fortaleza y una residencia real. Abrió al público como museo en 1793.</p>
+    <a th:href="@{/museo}">Conocer la historia</a>
+  </section>
+
+  <section class="seccion seccion-blanca" aria-labelledby="expos-destacadas">
+    <div class="container">
+      <div class="encabezado-seccion">
+        <h2 id="expos-destacadas" class="mb-0">Obras y exposiciones destacadas</h2>
+        <a class="btn btn-outline-secondary" th:href="@{/exposiciones}">Ver catálogo</a>
+      </div>
+      <div th:replace="~{fragments/componentes :: tarjetas(${destacadas}, 3)}"></div>
+    </div>
+  </section>
+
+  <section class="container seccion visita-grid">
+    <article>
+      <h2>Horarios y ubicación</h2>
+      <p>Rue de Rivoli, 75001 París, Francia. Horario de referencia en hora de París.</p>
+      <ul>
+        <li>Lunes, jueves, sábado y domingo: 9:00–18:00.</li>
+        <li>Miércoles y viernes: 9:00–21:00.</li>
+        <li>Martes: cerrado.</li>
+      </ul>
+      <a th:href="@{/museo#visita}">Ver información de visita</a>
+    </article>
+    <article>
+      <h2>Entradas simuladas</h2>
+      <p>Elige una exposición y selecciona la cantidad de entradas para practicar el proceso de compra. Los importes del catálogo son de demostración.</p>
+      <a class="btn btn-vino" th:href="@{/exposiciones}">Seleccionar exposición</a>
+    </article>
+  </section>
+</main>
+</body>
+</html>
